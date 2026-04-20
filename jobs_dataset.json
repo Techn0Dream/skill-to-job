@@ -1,0 +1,132 @@
+[
+  {
+    "id": 1,
+    "title": "Frontend Developer",
+    "company": "TechCorp",
+    "skills_required": ["html", "css", "javascript", "react", "git"],
+    "description": "Build responsive web interfaces using React and modern CSS.",
+    "salary": "6-10 LPA",
+    "courses": [
+      {"name": "React - The Complete Guide", "url": "https://www.udemy.com/course/react-the-complete-guide-incl-redux/"},
+      {"name": "JavaScript Algorithms and Data Structures", "url": "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/"},
+      {"name": "CSS Flexbox & Grid", "url": "https://www.udemy.com/course/css-the-complete-guide-incl-flexbox-grid-sass/"}
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Backend Developer",
+    "company": "DataSystems",
+    "skills_required": ["python", "fastapi", "sql", "docker", "git"],
+    "description": "Develop scalable REST APIs and microservices using Python and FastAPI.",
+    "salary": "8-14 LPA",
+    "courses": [
+      {"name": "FastAPI - The Complete Course", "url": "https://www.udemy.com/course/fastapi-the-complete-course/"},
+      {"name": "SQL for Data Science", "url": "https://www.coursera.org/learn/sql-for-data-science"},
+      {"name": "Docker Mastery", "url": "https://www.udemy.com/course/docker-mastery/"}
+    ]
+  },
+  {
+    "id": 3,
+    "title": "DevOps Engineer",
+    "company": "CloudNova",
+    "skills_required": ["docker", "kubernetes", "jenkins", "linux", "git", "aws"],
+    "description": "Manage CI/CD pipelines and cloud infrastructure using modern DevOps tools.",
+    "salary": "10-18 LPA",
+    "courses": [
+      {"name": "Kubernetes for Beginners", "url": "https://www.udemy.com/course/learn-kubernetes/"},
+      {"name": "Jenkins: Beginner to Pro", "url": "https://www.udemy.com/course/jenkins-from-zero-to-hero/"},
+      {"name": "AWS Certified Solutions Architect", "url": "https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03/"}
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Data Scientist",
+    "company": "InsightAI",
+    "skills_required": ["python", "machine learning", "pandas", "numpy", "sql", "tensorflow"],
+    "description": "Analyze large datasets and build predictive ML models.",
+    "salary": "10-20 LPA",
+    "courses": [
+      {"name": "Machine Learning A-Z", "url": "https://www.udemy.com/course/machinelearning/"},
+      {"name": "Python for Data Science", "url": "https://www.coursera.org/specializations/python"},
+      {"name": "Deep Learning Specialization", "url": "https://www.coursera.org/specializations/deep-learning"}
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Full Stack Developer",
+    "company": "WebWorks",
+    "skills_required": ["javascript", "react", "nodejs", "mongodb", "git", "css"],
+    "description": "Design and build complete web applications from frontend to backend.",
+    "salary": "8-15 LPA",
+    "courses": [
+      {"name": "The Complete Web Developer Bootcamp", "url": "https://www.udemy.com/course/the-web-developer-bootcamp/"},
+      {"name": "Node.js - The Complete Guide", "url": "https://www.udemy.com/course/nodejs-the-complete-guide/"},
+      {"name": "MongoDB - The Complete Developer's Guide", "url": "https://www.udemy.com/course/mongodb-the-complete-developers-guide/"}
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Cloud Engineer",
+    "company": "SkyOps",
+    "skills_required": ["aws", "azure", "terraform", "linux", "docker", "networking"],
+    "description": "Design and manage cloud infrastructure on AWS and Azure.",
+    "salary": "12-22 LPA",
+    "courses": [
+      {"name": "AWS Solutions Architect", "url": "https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03/"},
+      {"name": "Terraform for Beginners", "url": "https://www.udemy.com/course/terraform-beginner-to-advanced/"},
+      {"name": "Linux Command Line Bootcamp", "url": "https://www.udemy.com/course/the-linux-command-line-bootcamp/"}
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Cybersecurity Analyst",
+    "company": "SecureNet",
+    "skills_required": ["networking", "linux", "python", "owasp", "penetration testing", "git"],
+    "description": "Monitor, detect and respond to cybersecurity threats and vulnerabilities.",
+    "salary": "9-16 LPA",
+    "courses": [
+      {"name": "Complete Ethical Hacking Bootcamp", "url": "https://www.udemy.com/course/complete-ethical-hacking-bootcamp-zero-to-mastery/"},
+      {"name": "CompTIA Security+", "url": "https://www.udemy.com/course/securityplus/"},
+      {"name": "Python for Cybersecurity", "url": "https://www.udemy.com/course/python-for-cybersecurity-1/"}
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Machine Learning Engineer",
+    "company": "AIForge",
+    "skills_required": ["python", "tensorflow", "pytorch", "machine learning", "docker", "git"],
+    "description": "Build and deploy production-grade ML models and pipelines.",
+    "salary": "14-25 LPA",
+    "courses": [
+      {"name": "PyTorch for Deep Learning", "url": "https://www.udemy.com/course/pytorch-for-deep-learning-in-python-bootcamp/"},
+      {"name": "MLOps Fundamentals", "url": "https://www.coursera.org/learn/mlops-fundamentals"},
+      {"name": "TensorFlow Developer Certificate", "url": "https://www.coursera.org/professional-certificates/tensorflow-in-practice"}
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Android Developer",
+    "company": "MobileFirst",
+    "skills_required": ["java", "kotlin", "android", "git", "sql", "rest api"],
+    "description": "Build native Android applications with modern architecture patterns.",
+    "salary": "7-13 LPA",
+    "courses": [
+      {"name": "Android Development Masterclass", "url": "https://www.udemy.com/course/android-oreo-kotlin-app-masterclass/"},
+      {"name": "Kotlin Coroutines & Flow", "url": "https://www.udemy.com/course/kotlin-coroutines-and-flow-for-android-development/"},
+      {"name": "MVVM Architecture Android", "url": "https://www.udemy.com/course/mvvm-masterclass/"}
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Data Engineer",
+    "company": "DataFlow Inc",
+    "skills_required": ["python", "sql", "apache spark", "hadoop", "aws", "kafka"],
+    "description": "Design and maintain large-scale data pipelines and warehouses.",
+    "salary": "11-20 LPA",
+    "courses": [
+      {"name": "Apache Spark with Python", "url": "https://www.udemy.com/course/taming-big-data-with-apache-spark-hands-on/"},
+      {"name": "Data Engineering with AWS", "url": "https://www.udemy.com/course/aws-data-engineer/"},
+      {"name": "Apache Kafka Series", "url": "https://www.udemy.com/course/apache-kafka/"}
+    ]
+  }
+]

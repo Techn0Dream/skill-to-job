@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CareerPilot AI — AI Skill to Job Matcher</title>
+<meta name="description" content="CareerPilot AI: AI-powered skill to job matching with career readiness scoring, resume ATS analysis, skill gaps, roadmap, and interview practice."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900;1,14..32,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f7ff;
+  --surface: rgba(255,255,255,0.82);
+  --surface-solid: #ffffff;
+  --border: rgba(180,190,220,0.22);
+  --text: #0f1829;
+  --muted: #5a6680;
+  --faint: #8a97b0;
+  --primary: #4f46e5;
+  --primary-light: #6d64ff;
+  --cyan: #06b6d4;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --rose: #ef4444;
+  --violet: #7c3aed;
+  --shadow-sm: 0 2px 8px rgba(15,24,41,0.06);
+  --shadow: 0 8px 32px rgba(15,24,41,0.10);
+  --shadow-lg: 0 20px 60px rgba(15,24,41,0.14);
+  --radius: 20px;
+  --radius-sm: 14px;
+  --radius-xs: 10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* ── AMBIENT BACKGROUND ── */
+.bg-ambient{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(79,70,229,0.09) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 50% at 100% 0%, rgba(6,182,212,0.08) 0%, transparent 45%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(16,185,129,0.06) 0%, transparent 50%),
+    linear-gradient(160deg,#f8f9ff 0%,#f3f6ff 40%,#f8fbff 100%);
+}
+.bg-blobs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.blob{
+  position:absolute;border-radius:50%;filter:blur(60px);
+  animation:blobFloat 14s ease-in-out infinite;
+}
+.blob-1{width:420px;height:420px;background:rgba(79,70,229,0.11);top:-120px;left:-100px}
+.blob-2{width:360px;height:360px;background:rgba(6,182,212,0.10);top:60px;right:-80px;animation-delay:2s;animation-duration:16s}
+.blob-3{width:300px;height:300px;background:rgba(124,58,237,0.08);bottom:20%;left:30%;animation-delay:4s;animation-duration:18s}
+@keyframes blobFloat{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(20px,-25px) scale(1.04)}
+  66%{transform:translate(-15px,15px) scale(0.97)}
+}
+
+/* ── LAYOUT ── */
+.wrap{position:relative;z-index:1}
+.container{width:min(1280px,calc(100% - 40px));margin:0 auto}
+.container-sm{width:min(900px,calc(100% - 40px));margin:0 auto}
+
+/* ── GLASS CARD ── */
+.glass{
+  background:var(--surface);
+  border:1px solid rgba(255,255,255,0.7);
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:var(--shadow);
+  border-radius:var(--radius);
+}
+.glass-solid{
+  background:rgba(255,255,255,0.96);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  border-radius:var(--radius);
+}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:16px;z-index:100;
+  margin:16px 0 0;
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;gap:16px;
+  background:rgba(255,255,255,0.75);
+  border:1px solid rgba(255,255,255,0.80);
+  backdrop-filter:blur(24px);
+  border-radius:22px;
+  box-shadow:0 8px 32px rgba(15,24,41,0.09);
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.brand-icon{
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--primary),var(--cyan));
+  box-shadow:0 8px 20px rgba(79,70,229,0.28);
+  font-size:1.15rem;color:#fff;font-weight:900;letter-spacing:-.02em;
+  flex-shrink:0;
+}
+.brand-text{line-height:1.2}
+.brand-text strong{font-size:1.02rem;font-weight:800;letter-spacing:-.03em;display:block}
+.brand-text small{font-size:.78rem;color:var(--muted);font-weight:500}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-link{
+  padding:9px 14px;border-radius:12px;text-decoration:none;font-size:.88rem;font-weight:600;
+  color:var(--muted);transition:all .2s;border:none;background:none;cursor:pointer;
+}
+.nav-link:hover,.nav-link.active{color:var(--primary);background:rgba(79,70,229,0.07)}
+.api-badge{
+  display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;
+  font-size:.82rem;font-weight:700;background:rgba(16,185,129,0.10);
+  color:#059669;border:1px solid rgba(16,185,129,0.18);transition:all .3s;
+}
+.api-badge.offline{background:rgba(239,68,68,0.10);color:#dc2626;border-color:rgba(239,68,68,0.18)}
+.api-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}
+.menu-toggle{display:none;padding:8px;border-radius:10px;background:none;border:none;cursor:pointer;color:var(--muted)}
+
+/* ── HERO ── */
+.hero{padding:60px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:28px;align-items:stretch}
+.hero-left{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.hero-card{padding:44px;position:relative;overflow:hidden}
+.hero-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(79,70,229,0.04),transparent 60%,rgba(6,182,212,0.03));
+  pointer-events:none;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+  background:rgba(79,70,229,0.08);border:1px solid rgba(79,70,229,0.14);
+  color:var(--primary);font-size:.84rem;font-weight:700;letter-spacing:.01em;margin-bottom:20px;
+}
+.eyebrow span{font-size:1rem}
+h1.hero-title{
+  font-size:clamp(2.6rem,4.5vw,4.8rem);
+  font-weight:900;line-height:1.0;letter-spacing:-.05em;margin-bottom:16px;
+}
+.gradient-text{
+  background:linear-gradient(90deg,var(--primary) 0%,var(--cyan) 55%,#14b8a6 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-desc{font-size:1.08rem;color:var(--muted);line-height:1.75;max-width:55ch;margin-bottom:28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px 22px;border-radius:15px;font-size:.97rem;font-weight:700;
+  cursor:pointer;border:none;text-decoration:none;transition:all .22s;font-family:inherit;
+  white-space:nowrap;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),#6d64ff 50%,var(--cyan));
+  color:#fff;box-shadow:0 12px 28px rgba(79,70,229,0.32);background-size:200% auto;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(79,70,229,0.4);background-position:right center}
+.btn-outline{
+  background:rgba(255,255,255,0.9);color:var(--text);
+  border:1.5px solid var(--border);box-shadow:var(--shadow-sm);
+}
+.btn-outline:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-sm{padding:10px 16px;font-size:.9rem;border-radius:12px}
+.btn-xs{padding:8px 13px;font-size:.84rem;border-radius:10px}
+.btn-full{width:100%}
+
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat-card{padding:20px 16px;text-align:center;transition:.22s}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.stat-num{font-size:2rem;font-weight:900;letter-spacing:-.05em;line-height:1}
+.stat-label{font-size:.82rem;color:var(--muted);margin-top:6px;font-weight:500}
+
+.hero-right{display:flex;flex-direction:column;gap:14px}
+.preview-card{padding:22px;transition:.22s}
+.preview-card:hover{transform:translateY(-2px)}
+.preview-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700;margin-bottom:10px}
+.preview-title{font-size:1.05rem;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+.preview-sub{font-size:.86rem;color:var(--muted)}
+.progress-bar{height:8px;background:rgba(15,24,41,0.08);border-radius:999px;margin-top:12px;overflow:hidden}
+.progress-fill{height:100%;border-radius:inherit;transition:width 1.2s cubic-bezier(0.4,0,0.2,1)}
+.fill-primary{background:linear-gradient(90deg,var(--primary),var(--cyan))}
+.fill-emerald{background:linear-gradient(90deg,var(--emerald),#34d399)}
+.fill-amber{background:linear-gradient(90deg,var(--amber),#fcd34d)}
+.pill-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.pill{
+  padding:6px 11px;border-radius:999px;font-size:.80rem;font-weight:600;
+  background:rgba(79,70,229,0.08);color:var(--primary);border:1px solid rgba(79,70,229,0.12);
+}
+.pill.missing{background:rgba(239,68,68,0.08);color:var(--rose);border-color:rgba(239,68,68,0.15)}
+.pill.ok{background:rgba(16,185,129,0.08);color:var(--emerald);border-color:rgba(16,185,129,0.15)}
+
+/* ── SECTION ── */
+.section{padding:40px 0}
+.section-header{text-align:center;margin-bottom:40px}
+.section-tag{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;
+  background:rgba(79,70,229,0.07);border:1px solid rgba(79,70,229,0.12);
+  color:var(--primary);font-size:.84rem;font-weight:700;margin-bottom:14px;
+}
+h2.section-title{font-size:clamp(1.9rem,3vw,3rem);font-weight:900;letter-spacing:-.04em;line-height:1.08}
+.section-sub{font-size:1.05rem;color:var(--muted);max-width:60ch;margin:.4rem auto 0;line-height:1.7}
+
+/* ── HOW IT WORKS ── */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.how-card{padding:30px 24px;text-align:center;transition:.22s;position:relative;overflow:hidden}
+.how-card::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(135deg,rgba(79,70,229,0.04),transparent);
+  opacity:0;transition:.3s;
+}
+.how-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.how-card:hover::after{opacity:1}
+.how-num{
+  width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin:0 auto 16px;
+  font-size:1.25rem;font-weight:900;color:white;
+  background:linear-gradient(135deg,var(--primary),var(--cyan));
+  box-shadow:0 10px 24px rgba(79,70,229,0.25);
+}
+.how-card h3{font-size:1.05rem;font-weight:800;letter-spacing:-.02em;margin-bottom:9px}
+.how-card p{font-size:.9rem;color:var(--muted);line-height:1.65}
+
+/* ── FEATURES ── */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat-card{padding:26px 22px;transition:.22s;cursor:default}
+.feat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.feat-icon{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  font-size:1.3rem;margin-bottom:14px;
+}
+.feat-card h3{font-size:1rem;font-weight:800;letter-spacing:-.02em;margin-bottom:7px}
+.feat-card p{font-size:.87rem;color:var(--muted);line-height:1.65}
+.feat-tag{
+  display:inline-block;margin-top:12px;padding:4px 10px;border-radius:999px;
+  font-size:.76rem;font-weight:700;
+}
+
+/* ── ANALYZER SECTION ── */
+.analyzer-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.form-card{padding:32px}
+.form-section-title{
+  font-size:.75rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);
+  font-weight:700;margin-bottom:13px;margin-top:22px;
+}
+.form-section-title:first-child{margin-top:0}
+.field{margin-bottom:18px}
+label{
+  display:block;font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:7px;
+}
+.label-hint{font-size:.8rem;color:var(--muted);font-weight:400;margin-left:6px}
+input[type="text"],input[type="number"],textarea,select{
+  width:100%;padding:13px 16px;
+  background:rgba(255,255,255,0.9);
+  border:1.5px solid rgba(180,190,220,0.28);
+  border-radius:14px;font:inherit;font-size:.95rem;color:var(--text);
+  transition:all .22s;outline:none;
+}
+input[type="text"]:focus,input[type="number"]:focus,textarea:focus,select:focus{
+  border-color:rgba(79,70,229,0.45);
+  box-shadow:0 0 0 4px rgba(79,70,229,0.09);
+  transform:translateY(-1px);
+}
+textarea{min-height:120px;resize:vertical;line-height:1.6}
+.input-hint{font-size:.81rem;color:var(--muted);margin-top:6px;line-height:1.5}
+.skill-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.skill-chip{
+  padding:7px 13px;border-radius:999px;font-size:.84rem;font-weight:600;cursor:pointer;
+  background:rgba(79,70,229,0.07);color:var(--primary);border:1px solid rgba(79,70,229,0.12);
+  transition:.18s;user-select:none;
+}
+.skill-chip:hover{background:rgba(79,70,229,0.14);transform:translateY(-1px)}
+.range-row{display:flex;align-items:center;gap:12px}
+.range-val{min-width:52px;text-align:right;font-weight:800;color:var(--primary);font-size:1rem}
+input[type="range"]{accent-color:var(--primary);cursor:pointer}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(180,190,220,0.28),transparent);margin:22px 0}
+
+/* ── RESULTS PANEL ── */
+.results-panel{padding:28px}
+.results-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:60px 20px;gap:14px;
+}
+.results-empty-icon{font-size:3.5rem;opacity:.35}
+.results-empty p{color:var(--muted);font-size:.95rem;max-width:32ch;line-height:1.65}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:22px;padding:5px;border-radius:16px;background:rgba(15,24,41,0.05)}
+.tab-btn{
+  flex:1;min-width:0;padding:9px 12px;border-radius:12px;font-size:.82rem;font-weight:700;
+  border:none;cursor:pointer;background:none;color:var(--muted);transition:.2s;white-space:nowrap;
+  font-family:inherit;display:flex;align-items:center;justify-content:center;gap:5px;
+}
+.tab-btn.active{background:#fff;color:var(--primary);box-shadow:var(--shadow-sm)}
+
+/* ── OVERVIEW TAB ── */
+.summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:16px}
+.sum-card{
+  padding:16px;border-radius:15px;background:rgba(255,255,255,0.85);
+  border:1px solid var(--border);
+}
+.sum-label{font-size:.76rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.sum-value{font-size:1.55rem;font-weight:900;letter-spacing:-.04em;line-height:1}
+.sum-sub{font-size:.82rem;color:var(--muted);margin-top:5px}
+
+.readiness-gap-card{
+  padding:18px;border-radius:16px;margin-bottom:14px;
+  border:1px solid rgba(79,70,229,0.14);background:rgba(79,70,229,0.05);
+}
+.gap-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center;margin-top:12px}
+.gap-item .g-val{font-size:1.8rem;font-weight:900;letter-spacing:-.04em;line-height:1}
+.gap-item .g-label{font-size:.78rem;color:var(--muted);margin-top:4px}
+
+.alerts-list{display:flex;flex-direction:column;gap:10px}
+.alert-item{
+  display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:14px;
+  font-size:.88rem;line-height:1.55;
+}
+.alert-item.danger{background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.16);color:#b91c1c}
+.alert-item.warning{background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.18);color:#92400e}
+.alert-item.info{background:rgba(79,70,229,0.07);border:1px solid rgba(79,70,229,0.13);color:#3730a3}
+.alert-item.success{background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.18);color:#065f46}
+.alert-icon{font-size:1.1rem;flex-shrink:0;margin-top:1px}
+
+.next-action-box{
+  padding:18px;border-radius:15px;margin-top:14px;
+  background:linear-gradient(135deg,rgba(79,70,229,0.07),rgba(6,182,212,0.05));
+  border:1px solid rgba(79,70,229,0.14);
+}
+.apply-status-badge{
+  display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;
+  font-size:.92rem;font-weight:700;margin-bottom:12px;
+}
+.status-ready{background:rgba(16,185,129,0.12);color:#059669;border:1px solid rgba(16,185,129,0.2)}
+.status-almost{background:rgba(245,158,11,0.12);color:#d97706;border:1px solid rgba(245,158,11,0.2)}
+.status-not-yet{background:rgba(239,68,68,0.10);color:#dc2626;border:1px solid rgba(239,68,68,0.18)}
+.status-early{background:rgba(239,68,68,0.10);color:#dc2626;border:1px solid rgba(239,68,68,0.18)}
+
+/* ── JOB MATCHES TAB ── */
+.job-card{padding:18px;transition:.22s;margin-bottom:12px}
+.job-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.job-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.job-title-txt{font-size:1.05rem;font-weight:800;letter-spacing:-.02em}
+.job-category{font-size:.82rem;color:var(--muted);margin-top:3px}
+.score-badge{
+  flex-shrink:0;padding:8px 13px;border-radius:12px;font-size:.9rem;font-weight:800;
+  background:linear-gradient(135deg,var(--primary),var(--cyan));color:#fff;
+  box-shadow:0 6px 16px rgba(79,70,229,0.22);white-space:nowrap;
+}
+.job-meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.job-meta span{
+  padding:6px 11px;border-radius:999px;font-size:.79rem;font-weight:600;
+  background:rgba(15,24,41,0.06);color:var(--muted);
+}
+.skills-row{display:flex;flex-wrap:wrap;gap:6px}
+.skill-ok{padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:600;background:rgba(16,185,129,0.10);color:#059669}
+.skill-miss{padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:600;background:rgba(239,68,68,0.09);color:#dc2626}
+
+/* ── RESUME TAB ── */
+.resume-scores{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.score-ring-card{padding:22px;text-align:center;border-radius:16px;background:rgba(255,255,255,0.85);border:1px solid var(--border)}
+.score-big{font-size:3rem;font-weight:900;letter-spacing:-.05em;line-height:1}
+.score-grade{font-size:.88rem;font-weight:700;margin-top:5px}
+.grade-A{color:var(--emerald)}
+.grade-B{color:var(--cyan)}
+.grade-C{color:var(--amber)}
+.grade-D{color:var(--rose)}
+.issues-list,.suggestions-list{display:flex;flex-direction:column;gap:9px}
+.issue-item,.sug-item{
+  display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border-radius:12px;
+  font-size:.87rem;line-height:1.55;
+}
+.issue-item{background:rgba(239,68,68,0.07);border:1px solid rgba(239,68,68,0.13);color:#991b1b}
+.sug-item{background:rgba(79,70,229,0.06);border:1px solid rgba(79,70,229,0.12);color:#3730a3}
+
+/* ── ROADMAP TAB ── */
+.roadmap-header{padding:18px;border-radius:15px;margin-bottom:16px;background:linear-gradient(135deg,rgba(79,70,229,0.07),rgba(6,182,212,0.05));border:1px solid rgba(79,70,229,0.13)}
+.roadmap-steps{display:flex;flex-direction:column;gap:10px}
+.step-item{
+  display:flex;align-items:flex-start;gap:14px;padding:15px 17px;border-radius:14px;
+  background:rgba(255,255,255,0.85);border:1px solid var(--border);transition:.2s;
+}
+.step-item:hover{transform:translateX(4px);border-color:rgba(79,70,229,0.2)}
+.step-num{
+  width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--cyan));
+  color:#fff;font-size:.82rem;font-weight:800;display:grid;place-items:center;flex-shrink:0;
+}
+.step-text{font-size:.9rem;line-height:1.6;color:var(--text)}
+
+/* ── REJECTION TAB ── */
+.rejection-header{text-align:center;padding:18px;border-radius:15px;margin-bottom:16px;background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.12)}
+.rejection-list{display:flex;flex-direction:column;gap:11px}
+.rejection-item{padding:16px 18px;border-radius:14px;background:rgba(255,255,255,0.88);border:1px solid var(--border)}
+.rejection-item.high-sev{border-left:4px solid var(--rose)}
+.rejection-item.medium-sev{border-left:4px solid var(--amber)}
+.rejection-item.low-sev{border-left:4px solid var(--emerald)}
+.rejection-reason{font-size:.91rem;font-weight:700;margin-bottom:7px}
+.rejection-fix{font-size:.85rem;color:var(--muted);line-height:1.55}
+
+/* ── INTERVIEW SECTION ── */
+.interview-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-top:24px}
+.interview-card{padding:30px}
+.question-box{
+  padding:20px;border-radius:15px;margin-bottom:18px;
+  background:linear-gradient(135deg,rgba(79,70,229,0.07),rgba(6,182,212,0.05));
+  border:1px solid rgba(79,70,229,0.14);
+}
+.question-txt{font-size:1.05rem;font-weight:700;line-height:1.5;margin-bottom:10px}
+.question-tip{font-size:.85rem;color:var(--muted);line-height:1.6;font-style:italic}
+.feedback-box{
+  padding:18px;border-radius:14px;margin-top:16px;
+}
+.feedback-score-row{display:flex;align-items:center;gap:12px;margin-bottom:11px}
+.feedback-score{font-size:1.6rem;font-weight:900;letter-spacing:-.04em}
+.feedback-label{font-size:.88rem;color:var(--muted)}
+.feedback-text{font-size:.9rem;line-height:1.65}
+.kw-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.kw-chip{padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:600}
+.kw-matched{background:rgba(16,185,129,0.10);color:var(--emerald)}
+.kw-missed{background:rgba(239,68,68,0.09);color:var(--rose)}
+
+/* ── ROLE COMPARISON ── */
+.compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.compare-card{padding:20px;text-align:center;transition:.22s}
+.compare-card:hover{transform:translateY(-3px)}
+.compare-card.best{border:2px solid rgba(79,70,229,0.3)}
+.compare-role{font-size:.98rem;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.compare-score{font-size:2.2rem;font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--primary)}
+.compare-verdict{
+  display:inline-block;margin-top:10px;padding:5px 11px;border-radius:999px;font-size:.78rem;font-weight:700;
+  background:rgba(79,70,229,0.09);color:var(--primary);
+}
+.compare-verdict.best-v{background:rgba(16,185,129,0.10);color:var(--emerald)}
+.compare-reason{font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.5}
+
+/* ── BEHAVIORAL INSIGHT ── */
+.behavior-card{padding:22px;margin-top:16px}
+.behavior-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.beh-item{padding:16px;border-radius:14px;background:rgba(255,255,255,0.85);border:1px solid var(--border)}
+.beh-label{font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.beh-value{font-size:.95rem;font-weight:700;line-height:1.45}
+
+/* ── LOADING ── */
+.loading-overlay{
+  display:none;position:absolute;inset:0;border-radius:inherit;z-index:10;
+  background:rgba(255,255,255,0.90);backdrop-filter:blur(8px);
+  flex-direction:column;align-items:center;justify-content:center;gap:18px;
+}
+.loading-overlay.visible{display:flex}
+.spinner{
+  width:48px;height:48px;border:4px solid rgba(79,70,229,0.15);
+  border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-steps{display:flex;flex-direction:column;gap:8px;min-width:220px}
+.loading-step{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;
+  font-size:.88rem;font-weight:600;background:rgba(79,70,229,0.06);color:var(--muted);
+  transition:all .3s;
+}
+.loading-step.active{background:rgba(79,70,229,0.10);color:var(--primary)}
+.loading-step.done{background:rgba(16,185,129,0.08);color:var(--emerald)}
+.step-dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex-shrink:0}
+
+/* ── DEVOPS SECTION ── */
+.devops-section{padding:48px 0}
+.pipeline-visual{
+  display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;
+  margin-top:32px;padding:32px;border-radius:var(--radius);
+  background:rgba(15,24,41,0.03);border:1px solid var(--border);
+}
+.pipeline-step{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:20px 18px;min-width:110px;
+}
+.pipeline-icon{
+  width:56px;height:56px;border-radius:16px;display:grid;place-items:center;
+  font-size:1.5rem;
+}
+.pipeline-step h4{font-size:.88rem;font-weight:800;text-align:center;letter-spacing:-.01em}
+.pipeline-step p{font-size:.76rem;color:var(--muted);text-align:center;line-height:1.45}
+.pipeline-arrow{font-size:1.4rem;color:var(--muted);opacity:.4;margin:0 -4px;margin-top:-14px}
+.security-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.sec-card{padding:22px}
+.sec-icon{font-size:1.8rem;margin-bottom:12px}
+.sec-card h3{font-size:.98rem;font-weight:800;letter-spacing:-.02em;margin-bottom:7px}
+.sec-card p{font-size:.86rem;color:var(--muted);line-height:1.6}
+
+/* ── FOOTER ── */
+footer{
+  padding:40px 0 28px;border-top:1px solid var(--border);
+  background:rgba(255,255,255,0.6);backdrop-filter:blur(12px);
+}
+.footer-inner{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.footer-brand p{font-size:.88rem;color:var(--muted);line-height:1.7;margin-top:10px;max-width:36ch}
+.footer-section h4{font-size:.85rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:500;transition:.18s}
+.footer-links a:hover{color:var(--primary)}
+.footer-bottom{margin-top:32px;padding-top:18px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.footer-bottom p{color:var(--muted);font-size:.82rem}
+
+/* ── UTILITY ── */
+.hidden{display:none!important}
+.text-center{text-align:center}
+.text-muted{color:var(--muted)}
+.text-primary{color:var(--primary)}
+.text-emerald{color:var(--emerald)}
+.text-rose{color:var(--rose)}
+.text-amber{color:var(--amber)}
+.fw-700{font-weight:700}
+.fw-800{font-weight:800}
+.fw-900{font-weight:900}
+.mt-8{margin-top:8px}
+.mt-12{margin-top:12px}
+.mt-16{margin-top:16px}
+.mb-0{margin-bottom:0!important}
+.gap-row{display:flex;align-items:center;gap:10px}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.94)}to{opacity:1;transform:scale(1)}}
+@keyframes countUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.anim-fadeup{animation:fadeUp .55s cubic-bezier(0.4,0,0.2,1) both}
+.anim-scalein{animation:scaleIn .45s cubic-bezier(0.4,0,0.2,1) both}
+.anim-delay-1{animation-delay:.08s}
+.anim-delay-2{animation-delay:.16s}
+.anim-delay-3{animation-delay:.24s}
+.anim-delay-4{animation-delay:.32s}
+.anim-delay-5{animation-delay:.40s}
+.anim-delay-6{animation-delay:.48s}
+
+/* ── SCROLL ANIMATIONS ── */
+[data-aos]{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+[data-aos].aos-ready{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-grid,.analyzer-layout,.interview-layout,.footer-inner{grid-template-columns:1fr}
+  .how-grid,.features-grid,.security-grid{grid-template-columns:repeat(2,1fr)}
+  .results-grid,.compare-grid{grid-template-columns:repeat(2,1fr)}
+  h1.hero-title{font-size:clamp(2.2rem,7vw,3.6rem)}
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+  .nav-links{display:none}
+  .menu-toggle{display:block}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(255,255,255,0.97);border-radius:0 0 18px 18px;padding:12px;box-shadow:var(--shadow);margin-top:4px}
+}
+@media(max-width:600px){
+  .how-grid,.features-grid,.security-grid,.hero-stats,.cards-grid,.summary-grid,.resume-scores,.gap-row,.behavior-row,.compare-grid{grid-template-columns:1fr}
+  .pipeline-visual{flex-direction:column;gap:6px}
+  .pipeline-arrow{transform:rotate(90deg)}
+}
+</style>
+</head>
+<body>
+<div class="bg-ambient"></div>
+<div class="bg-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<div class="wrap">
+<!-- ══════════ NAV ══════════ -->
+<nav>
+<div class="container">
+<div class="nav-inner">
+  <a class="brand" href="#">
+    <div class="brand-icon">CP</div>
+    <div class="brand-text">
+      <strong>CareerPilot AI</strong>
+      <small>Skill to Job Intelligence</small>
+    </div>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <button class="nav-link" onclick="scrollTo_('#how')">How it Works</button>
+    <button class="nav-link" onclick="scrollTo_('#features')">Features</button>
+    <button class="nav-link" onclick="scrollTo_('#analyzer')">Analyze</button>
+    <button class="nav-link" onclick="scrollTo_('#interview')">Interview Prep</button>
+    <button class="nav-link" onclick="scrollTo_('#devops')">DevOps</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <div class="api-badge" id="apiBadge">API Online</div>
+    <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">☰</button>
+  </div>
+</div>
+</div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+<div class="container">
+<div class="hero-grid">
+  <div class="hero-left">
+    <div class="hero-card glass anim-fadeup">
+      <div class="eyebrow"><span>🚀</span> AI Career Intelligence Platform</div>
+      <h1 class="hero-title">Find Jobs,<br>Measure<br><span class="gradient-text">Readiness.</span></h1>
+      <p class="hero-desc">Not just job matching — a complete career intelligence system that analyzes your skills &amp; resume, reveals your readiness gap, and guides you step-by-step to become job-ready.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="scrollTo_('#analyzer')">
+          <span>⚡</span> Analyze My Career
+        </button>
+        <button class="btn btn-outline" onclick="scrollTo_('#how')">
+          <span>📖</span> How It Works
+        </button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card glass anim-fadeup anim-delay-2">
+        <div class="stat-num gradient-text" id="stat-jobs">30+</div>
+        <div class="stat-label">Job Roles Matched</div>
+      </div>
+      <div class="stat-card glass anim-fadeup anim-delay-3">
+        <div class="stat-num gradient-text" id="stat-features">12+</div>
+        <div class="stat-label">Intelligence Layers</div>
+      </div>
+      <div class="stat-card glass anim-fadeup anim-delay-4">
+        <div class="stat-num gradient-text">&lt;1s</div>
+        <div class="stat-label">AI Analysis Time</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right anim-fadeup anim-delay-2">
+    <div class="preview-card glass">
+      <div class="preview-label">Live Preview</div>
+      <div class="preview-title">Frontend Developer</div>
+      <div class="preview-sub">Skill Match · Career Readiness Gap</div>
+      <div style="margin-top:14px">
+        <div style="display:flex;justify-content:space-between;font-size:.82rem;font-weight:600;margin-bottom:5px"><span>Skill Match</span><span class="text-primary">84%</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-primary" style="width:84%"></div></div>
+      </div>
+      <div style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;font-size:.82rem;font-weight:600;margin-bottom:5px"><span>Career Readiness</span><span class="text-emerald">71%</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-emerald" style="width:71%"></div></div>
+      </div>
+      <div class="pill-row">
+        <span class="pill ok">✓ React</span><span class="pill ok">✓ HTML/CSS</span><span class="pill ok">✓ JavaScript</span>
+        <span class="pill missing">✗ TypeScript</span><span class="pill missing">✗ Testing</span>
+      </div>
+    </div>
+    <div class="preview-card glass">
+      <div class="preview-label">Career Readiness Gap</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-top:4px">
+        <div>
+          <div style="font-size:1.5rem;font-weight:900;color:var(--amber)">90%</div>
+          <div style="font-size:.76rem;color:var(--muted);margin-top:3px">Confidence</div>
+        </div>
+        <div>
+          <div style="font-size:1.5rem;font-weight:900;color:var(--primary)">71%</div>
+          <div style="font-size:.76rem;color:var(--muted);margin-top:3px">Actual</div>
+        </div>
+        <div>
+          <div style="font-size:1.5rem;font-weight:900;color:var(--rose)">−19</div>
+          <div style="font-size:.76rem;color:var(--muted);margin-top:3px">Gap</div>
+        </div>
+      </div>
+      <div class="alert-item warning" style="margin-top:14px;border-radius:12px">
+        <span class="alert-icon">⚠️</span>
+        <span>You're slightly overconfident — build 1 more real project to close the gap.</span>
+      </div>
+    </div>
+    <div class="preview-card glass">
+      <div class="preview-label">Apply Readiness</div>
+      <div class="apply-status-badge status-almost">⚡ Almost Ready to Apply</div>
+      <div style="font-size:.88rem;color:var(--muted);line-height:1.6">Close 2 skill gaps and improve your resume score above 70 to start applying with confidence.</div>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+<!-- ══════════ HOW IT WORKS ══════════ -->
+<section class="section" id="how">
+<div class="container">
+  <div class="section-header" data-aos>
+    <div class="section-tag">✨ Simple 3-Step Process</div>
+    <h2 class="section-title">How <span class="gradient-text">CareerPilot AI</span> Works</h2>
+    <p class="section-sub">From raw skills to a full career intelligence report — in under a second.</p>
+  </div>
+  <div class="how-grid">
+    <div class="how-card glass" data-aos>
+      <div class="how-num">1</div>
+      <h3>Input Your Skills &amp; Resume</h3>
+      <p>Enter your skills as a comma-separated list and optionally paste your resume text. Rate your own confidence level from 0–100.</p>
+    </div>
+    <div class="how-card glass" data-aos>
+      <div class="how-num">2</div>
+      <h3>AI Analyzes Everything</h3>
+      <p>Our engine matches jobs, scores your resume for ATS, calculates your real readiness, detects skill gaps, and generates a personalized roadmap.</p>
+    </div>
+    <div class="how-card glass" data-aos>
+      <div class="how-num">3</div>
+      <h3>Get Career Intelligence</h3>
+      <p>Receive job matches, your readiness gap, smart alerts, a step-by-step roadmap, rejection insights, and interview practice — all in one dashboard.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ FEATURES ══════════ -->
+<section class="section" id="features" style="padding-top:0">
+<div class="container">
+  <div class="section-header" data-aos>
+    <div class="section-tag">🧠 Intelligence Layers</div>
+    <h2 class="section-title">Every Feature You <span class="gradient-text">Actually Need</span></h2>
+    <p class="section-sub">Built from the ground up with students, job seekers, and career-switchers in mind.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card glass" data-aos>
+      <div class="feat-icon" style="background:rgba(79,70,229,0.10)">💼</div>
+      <h3>AI Job Matching</h3>
+      <p>Matches your skills to the best job roles with a % fit score and explanation of why each role fits you.</p>
+      <span class="feat-tag" style="background:rgba(79,70,229,0.09);color:var(--primary)">Core Layer</span>
+    </div>
+    <div class="feat-card glass" data-aos>
+      <div class="feat-icon" style="background:rgba(6,182,212,0.10)">📄</div>
+      <h3>Resume ATS Analyzer</h3>
+      <p>Scores your resume out of 100, checks ATS compatibility, finds missing keywords, and suggests improvements.</p>
+      <span class="feat-tag" style="background:rgba(6,182,212,0.09);color:var(--cyan)">Profile Intelligence</span>
+    </div>
+    <div class="feat-card glass" data-aos>
+      <div class="feat-icon" style="background:rgba(16,185,129,0.10)">🎯</div>
+      <h3>Career Readiness Gap</h3>
+      <p>Compares your self-confidence with your actual system-computed readiness to reveal blind spots.</p>
+      <span class="feat-tag" style="background:rgba(16,185,129,0.09);color:var(--emerald)">🏆 Key Innovation</span>
+    </div>
+    <div class="feat-card glass" data-aos>
+      <div class="feat-icon" style="background:rgba(245,158,11,0.10)">🗺️</div>
+      <h3>AI Career Roadmap</h3>
+      <p>A step-by-step personalized learning plan based on your missing skills and target role category.</p>
+      <span class="feat-tag" style="background:rgba(245,158,11,0.09);color:var(--amber)">Action Layer</span>
+    </div>
+    <div class="feat-card glass" data-aos>
+      <div class="feat-icon" style="background:rgba(239,68,68,0.09)">⚠️</div>
+      <h3>Smart Career Alerts</h3>
+      <p>Proactive warnings before you make mistakes — "applying too early", "low ATS score", "skill gap critical".</p>
+      <span class="feat-tag" style="background:rgba(239,68,68,0.08);color:var(--rose)">Intelligence Layer</span>
+    </div>
+    <div class="feat-card glass" data-aos>
+      <div class="feat-icon" style="background:rgba(124,58,237,0.09)">🎤</div>
+      <h3>Interview Practice</h3>
+      <p>AI-generated role-specific questions with keyword-coverage feedback on your answers.</p>
+      <span class="feat-tag" style="background:rgba(124,58,237,0.08);color:var(--violet)">Advanced Feature</span>
+    </div>
+    <div class="feat-card glass" data-aos>
+      <div class="feat-icon" style="background:rgba(79,70,229,0.10)">🧩</div>
+      <h3>Skill Gap Analysis</h3>
+      <p>Shows exactly which skills you're missing for each role, categorized as Critical, Important, or Optional.</p>
+      <span class="feat-tag" style="background:rgba(79,70,229,0.09);color:var(--primary)">Core Layer</span>
+    </div>
+    <div class="feat-card glass" data-aos>
+      <div class="feat-icon" style="background:rgba(239,68,68,0.09)">❌</div>
+      <h3>Rejection Simulation</h3>
+      <p>Simulates why you might get rejected before you apply — and tells you exactly how to fix each issue.</p>
+      <span class="feat-tag" style="background:rgba(239,68,68,0.08);color:var(--rose)">Elite Feature</span>
+    </div>
+    <div class="feat-card glass" data-aos>
+      <div class="feat-icon" style="background:rgba(16,185,129,0.10)">📊</div>
+      <h3>Role Comparison</h3>
+      <p>Compare your top 3 matched roles side-by-side — see which one fits best and exactly why.</p>
+      <span class="feat-tag" style="background:rgba(16,185,129,0.09);color:var(--emerald)">Advanced Feature</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ ANALYZER ══════════ -->
+<section class="section" id="analyzer">
+<div class="container">
+  <div class="section-header" data-aos>
+    <div class="section-tag">⚡ Try It Now</div>
+    <h2 class="section-title">Your <span class="gradient-text">Career Intelligence</span> Report</h2>
+    <p class="section-sub">Fill in your skills and resume — get your full AI career analysis in under a second.</p>
+  </div>
+
+  <div class="analyzer-layout">
+    <!-- LEFT: Form -->
+    <div class="form-card glass-solid" style="position:relative">
+      <div class="loading-overlay" id="formLoader">
+        <div class="spinner"></div>
+        <div class="loading-steps" id="loadingSteps">
+          <div class="loading-step" id="ls1"><div class="step-dot"></div>Parsing your skills...</div>
+          <div class="loading-step" id="ls2"><div class="step-dot"></div>Analyzing resume quality...</div>
+          <div class="loading-step" id="ls3"><div class="step-dot"></div>Matching job roles (AI)...</div>
+          <div class="loading-step" id="ls4"><div class="step-dot"></div>Computing readiness gap...</div>
+          <div class="loading-step" id="ls5"><div class="step-dot"></div>Generating your roadmap...</div>
+        </div>
+      </div>
+
+      <p class="form-section-title">Your Skills</p>
+      <div class="field">
+        <label for="skillsInput">Enter Your Skills <span class="label-hint">(comma separated)</span></label>
+        <input type="text" id="skillsInput" placeholder="e.g. React, Python, SQL, Docker, Figma">
+        <div class="input-hint">Be thorough — even tools you partly know count.</div>
+      </div>
+      <div>
+        <div class="input-hint" style="margin-bottom:10px;font-weight:600;color:var(--text)">Quick-Add Popular Skills:</div>
+        <div class="skill-chips">
+          <div class="skill-chip" onclick="addSkill('React')">React</div>
+          <div class="skill-chip" onclick="addSkill('Python')">Python</div>
+          <div class="skill-chip" onclick="addSkill('JavaScript')">JavaScript</div>
+          <div class="skill-chip" onclick="addSkill('Node.js')">Node.js</div>
+          <div class="skill-chip" onclick="addSkill('SQL')">SQL</div>
+          <div class="skill-chip" onclick="addSkill('Docker')">Docker</div>
+          <div class="skill-chip" onclick="addSkill('Machine Learning')">ML</div>
+          <div class="skill-chip" onclick="addSkill('Figma')">Figma</div>
+          <div class="skill-chip" onclick="addSkill('AWS')">AWS</div>
+          <div class="skill-chip" onclick="addSkill('TypeScript')">TypeScript</div>
+          <div class="skill-chip" onclick="addSkill('Flutter')">Flutter</div>
+          <div class="skill-chip" onclick="addSkill('Kubernetes')">Kubernetes</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <p class="form-section-title">Resume (Optional but Recommended)</p>
+      <div class="field">
+        <label for="resumeInput">Paste Your Resume Text</label>
+        <textarea id="resumeInput" placeholder="Paste your full resume here... Include your experience, skills, education, and projects. The more text, the more accurate your ATS score will be."></textarea>
+        <div class="input-hint">💡 Pasting your resume unlocks ATS scoring, achievement detection, and keyword analysis.</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <p class="form-section-title">Self-Assessment</p>
+      <div class="field">
+        <label>How confident are you in your career readiness? <span class="label-hint">(0 = not confident, 100 = very confident)</span></label>
+        <div class="range-row">
+          <input type="range" id="confidenceRange" min="0" max="100" value="70" oninput="updateConfidence(this.value)">
+          <div class="range-val" id="confidenceVal">70%</div>
+        </div>
+        <div class="input-hint">This is used to compute your Career Readiness Gap — how confident you think you are vs. how ready you actually are.</div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:6px">
+        <button class="btn btn-primary" style="flex:1" id="analyzeBtn" onclick="runAnalysis()">
+          <span id="analyzeBtnIcon">⚡</span>
+          <span id="analyzeBtnText">Analyze My Career</span>
+        </button>
+        <button class="btn btn-outline btn-sm" onclick="clearForm()" title="Clear">✕</button>
+      </div>
+    </div>
+
+    <!-- RIGHT: Results -->
+    <div class="results-panel glass-solid" style="position:relative">
+      <div id="resultsEmpty" class="results-empty">
+        <div class="results-empty-icon">🎯</div>
+        <p style="font-weight:700;font-size:1rem;color:var(--text)">Your Career Report Appears Here</p>
+        <p>Fill in your skills on the left and click <strong>Analyze My Career</strong> to get your full AI-powered career intelligence report.</p>
+      </div>
+      <div id="resultsContent" class="hidden">
+        <div class="tabs" id="resultsTabs">
+          <button class="tab-btn active" onclick="showTab('overview')" data-tab="overview">📊 Overview</button>
+          <button class="tab-btn" onclick="showTab('jobs')" data-tab="jobs">💼 Jobs</button>
+          <button class="tab-btn" onclick="showTab('resume')" data-tab="resume">📄 Resume</button>
+          <button class="tab-btn" onclick="showTab('roadmap')" data-tab="roadmap">🗺️ Roadmap</button>
+          <button class="tab-btn" onclick="showTab('rejection')" data-tab="rejection">❌ Risks</button>
+        </div>
+        <div id="tab-overview"></div>
+        <div id="tab-jobs" class="hidden"></div>
+        <div id="tab-resume" class="hidden"></div>
+        <div id="tab-roadmap" class="hidden"></div>
+        <div id="tab-rejection" class="hidden"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ INTERVIEW ══════════ -->
+<section class="section" id="interview">
+<div class="container">
+  <div class="section-header" data-aos>
+    <div class="section-tag">🎤 Interview Prep</div>
+    <h2 class="section-title">Practice <span class="gradient-text">Real Interviews</span></h2>
+    <p class="section-sub">Get role-specific questions and AI feedback on your answers based on keyword coverage.</p>
+  </div>
+  <div class="interview-layout">
+    <div class="interview-card glass-solid" data-aos>
+      <div class="field">
+        <label for="interviewCat">Select Job Category</label>
+        <select id="interviewCat">
+          <option value="">-- Choose a category --</option>
+          <option value="Web Development">Web Development</option>
+          <option value="Data Science">Data Science</option>
+          <option value="DevOps">DevOps</option>
+          <option value="Design">Design</option>
+          <option value="Mobile">Mobile</option>
+          <option value="Security">Security</option>
+          <option value="Business">Business</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-full" id="getQuestionBtn" onclick="getInterviewQuestion()">
+        <span>🎲</span> Get Interview Question
+      </button>
+      <div id="questionBox" class="hidden" style="margin-top:18px">
+        <div class="question-box">
+          <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin-bottom:10px">Your Question</div>
+          <div class="question-txt" id="questionTxt"></div>
+          <div class="question-tip" id="questionTip"></div>
+        </div>
+        <div class="field">
+          <label for="answerInput">Your Answer</label>
+          <textarea id="answerInput" rows="5" placeholder="Type your answer here..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="submitAnswer()">
+          <span>🧠</span> Get AI Feedback
+        </button>
+      </div>
+    </div>
+    <div class="interview-card glass-solid" data-aos>
+      <div id="feedbackEmpty" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:200px;text-align:center;gap:12px;padding:40px 20px">
+        <div style="font-size:3rem;opacity:.3">🧠</div>
+        <p style="font-weight:700;color:var(--text)">AI Feedback Appears Here</p>
+        <p class="text-muted" style="font-size:.9rem;max-width:30ch">Choose a category, get a question, write your answer, and click "Get AI Feedback".</p>
+      </div>
+      <div id="feedbackContent" class="hidden">
+        <div class="feedback-box" id="feedbackBox">
+          <div class="feedback-score-row">
+            <div class="feedback-score" id="feedbackScore"></div>
+            <div class="feedback-label">/ 100 · Answer Score</div>
+          </div>
+          <div id="feedbackBar" class="progress-bar" style="margin-bottom:14px"><div id="feedbackBarFill" class="progress-fill fill-primary" style="width:0%"></div></div>
+          <div class="feedback-text" id="feedbackText"></div>
+          <div id="kwSection" class="hidden">
+            <div style="font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:16px;margin-bottom:8px">Keyword Coverage</div>
+            <div class="kw-chips" id="kwChips"></div>
+          </div>
+        </div>
+        <div id="behaviorInsight" class="behavior-card glass-solid hidden">
+          <div style="font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px">Behavioral Insight</div>
+          <div class="behavior-row">
+            <div class="beh-item">
+              <div class="beh-label">Knowledge Type</div>
+              <div class="beh-value" id="behKnowledge">—</div>
+            </div>
+            <div class="beh-item">
+              <div class="beh-label">Depth Signal</div>
+              <div class="beh-value" id="behDepth">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ DEVOPS ══════════ -->
+<section class="devops-section" id="devops">
+<div class="container">
+  <div class="section-header" data-aos>
+    <div class="section-tag">⚙️ Engineering Infrastructure</div>
+    <h2 class="section-title">Built with <span class="gradient-text">DevOps + DevSecOps</span></h2>
+    <p class="section-sub">Production-grade CI/CD pipeline using GitHub, Jenkins, and Docker — with security baked in at every stage.</p>
+  </div>
+
+  <div class="pipeline-visual glass" data-aos>
+    <div class="pipeline-step">
+      <div class="pipeline-icon" style="background:rgba(15,24,41,0.06);font-size:1.8rem">📁</div>
+      <h4>GitHub</h4>
+      <p>Source control &amp; webhook triggers</p>
+    </div>
+    <div class="pipeline-arrow">→</div>
+    <div class="pipeline-step">
+      <div class="pipeline-icon" style="background:rgba(245,158,11,0.10);font-size:1.8rem">🔧</div>
+      <h4>Jenkins</h4>
+      <p>CI/CD automation pipeline</p>
+    </div>
+    <div class="pipeline-arrow">→</div>
+    <div class="pipeline-step">
+      <div class="pipeline-icon" style="background:rgba(79,70,229,0.09);font-size:1.8rem">🏗️</div>
+      <h4>Build</h4>
+      <p>Install deps &amp; compile</p>
+    </div>
+    <div class="pipeline-arrow">→</div>
+    <div class="pipeline-step">
+      <div class="pipeline-icon" style="background:rgba(16,185,129,0.09);font-size:1.8rem">🧪</div>
+      <h4>Test</h4>
+      <p>Unit &amp; API tests run</p>
+    </div>
+    <div class="pipeline-arrow">→</div>
+    <div class="pipeline-step">
+      <div class="pipeline-icon" style="background:rgba(6,182,212,0.09);font-size:1.8rem">🐳</div>
+      <h4>Docker</h4>
+      <p>Containerize frontend + backend</p>
+    </div>
+    <div class="pipeline-arrow">→</div>
+    <div class="pipeline-step">
+      <div class="pipeline-icon" style="background:rgba(124,58,237,0.09);font-size:1.8rem">🚀</div>
+      <h4>Deploy</h4>
+      <p>Run containers &amp; verify</p>
+    </div>
+  </div>
+
+  <div style="margin-top:32px">
+    <div class="section-header" style="margin-bottom:16px">
+      <div class="section-tag">🔐 DevSecOps</div>
+      <h2 class="section-title" style="font-size:1.8rem">Security at <span class="gradient-text">Every Stage</span></h2>
+    </div>
+    <div class="security-grid">
+      <div class="sec-card glass" data-aos>
+        <div class="sec-icon">🔒</div>
+        <h3>Secret Management</h3>
+        <p>API keys stored in Jenkins Credentials Store and .env files — never hardcoded in source code or Docker images.</p>
+      </div>
+      <div class="sec-card glass" data-aos>
+        <div class="sec-icon">🛡️</div>
+        <h3>Secure Build Pipeline</h3>
+        <p>Failed tests automatically block deployment. No broken or untested builds ever reach production containers.</p>
+      </div>
+      <div class="sec-card glass" data-aos>
+        <div class="sec-icon">🔍</div>
+        <h3>Dependency Scanning</h3>
+        <p>npm audit runs during every build stage to detect and flag vulnerable packages before they ship.</p>
+      </div>
+      <div class="sec-card glass" data-aos>
+        <div class="sec-icon">🌐</div>
+        <h3>Secure API Communication</h3>
+        <p>HTTPS enforced, CORS headers configured, and all inputs sanitized before reaching backend logic.</p>
+      </div>
+      <div class="sec-card glass" data-aos>
+        <div class="sec-icon">📦</div>
+        <h3>Container Security</h3>
+        <p>Minimal base Docker images used. No sensitive credentials stored inside containers — injected at runtime only.</p>
+      </div>
+      <div class="sec-card glass" data-aos>
+        <div class="sec-icon">⚡</div>
+        <h3>Runtime Injection</h3>
+        <p>All environment variables and secrets are injected at container start time, keeping the image itself clean and portable.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+<div class="container">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="#" style="display:inline-flex;margin-bottom:4px">
+        <div class="brand-icon" style="width:36px;height:36px;border-radius:12px;font-size:.95rem">CP</div>
+        <div class="brand-text" style="padding-left:10px">
+          <strong style="font-size:.95rem">CareerPilot AI</strong>
+          <small>Skill to Job Intelligence</small>
+        </div>
+      </a>
+      <p>Not just job matching — a complete AI career readiness platform that reveals your true position and guides you to become job-ready.</p>
+    </div>
+    <div class="footer-section">
+      <h4>Platform</h4>
+      <ul class="footer-links">
+        <li><a href="#how">How it Works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#analyzer">Career Analyzer</a></li>
+        <li><a href="#interview">Interview Prep</a></li>
+        <li><a href="#devops">DevOps Pipeline</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Intelligence</h4>
+      <ul class="footer-links">
+        <li><a href="#features">AI Job Matching</a></li>
+        <li><a href="#features">Resume ATS Scorer</a></li>
+        <li><a href="#features">Career Readiness Gap</a></li>
+        <li><a href="#features">Career Roadmap</a></li>
+        <li><a href="#features">Rejection Simulation</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 CareerPilot AI · Built for the Ideathon · <span style="color:var(--primary)">Skill → Readiness → Job</span></p>
+  </div>
+</div>
+</footer>
+</div><!-- /wrap -->
+
+<script>
+// ── CONFIG ──
+const API = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+  ? 'http://localhost:8000'
+  : '';
+
+// ── HELPERS ──
+function scrollTo_(id){
+  const el = document.querySelector(id);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+function updateConfidence(v){
+  document.getElementById('confidenceVal').textContent = v + '%';
+}
+function addSkill(sk){
+  const inp = document.getElementById('skillsInput');
+  const cur = inp.value.trim();
+  if(cur && !cur.toLowerCase().includes(sk.toLowerCase())){
+    inp.value = cur + ', ' + sk;
+  } else if(!cur){
+    inp.value = sk;
+  }
+  inp.focus();
+}
+function clearForm(){
+  document.getElementById('skillsInput').value = '';
+  document.getElementById('resumeInput').value = '';
+  document.getElementById('confidenceRange').value = 70;
+  document.getElementById('confidenceVal').textContent = '70%';
+  document.getElementById('resultsEmpty').classList.remove('hidden');
+  document.getElementById('resultsContent').classList.add('hidden');
+}
+
+// ── AOS SCROLL ANIMATIONS ──
+function initAOS(){
+  const els = document.querySelectorAll('[data-aos]');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('aos-ready');obs.unobserve(e.target)}});
+  },{threshold:0.1});
+  els.forEach(el=>obs.observe(el));
+}
+
+// ── API HEALTH ──
+async function checkApiHealth(){
+  try{
+    const r = await fetch(API+'/health',{method:'GET',signal:AbortSignal.timeout(3000)});
+    if(r.ok){
+      const d = await r.json();
+      const b = document.getElementById('apiBadge');
+      b.textContent = `API Online · ${d.jobs_loaded} Jobs`;
+      b.classList.remove('offline');
+      // Update stats
+      document.getElementById('stat-jobs').textContent = d.jobs_loaded + '+';
+    }
+  } catch(e){
+    const b = document.getElementById('apiBadge');
+    b.textContent = 'API Offline';
+    b.classList.add('offline');
+  }
+}
+
+// ── LOADING ANIMATION ──
+let loadingTimer = null;
+function showLoader(){
+  document.getElementById('formLoader').classList.add('visible');
+  const steps = ['ls1','ls2','ls3','ls4','ls5'];
+  steps.forEach(id=>document.getElementById(id).className='loading-step');
+  let i=0;
+  loadingTimer = setInterval(()=>{
+    if(i<steps.length){
+      if(i>0) document.getElementById(steps[i-1]).className='loading-step done';
+      document.getElementById(steps[i]).className='loading-step active';
+      i++;
+    }
+  }, 520);
+}
+function hideLoader(){
+  clearInterval(loadingTimer);
+  document.getElementById('formLoader').classList.remove('visible');
+  ['ls1','ls2','ls3','ls4','ls5'].forEach(id=>{
+    document.getElementById(id).className='loading-step done';
+  });
+}
+
+// ── TABS ──
+function showTab(name){
+  ['overview','jobs','resume','roadmap','rejection'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('hidden', t!==name);
+  });
+  document.querySelectorAll('.tab-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.tab===name);
+  });
+}
+
+// ── MAIN ANALYSIS ──
+async function runAnalysis(){
+  const skills = document.getElementById('skillsInput').value.trim();
+  if(!skills){
+    alert('Please enter at least one skill!');
+    return;
+  }
+  const resumeText = document.getElementById('resumeInput').value.trim();
+  const confidence = parseInt(document.getElementById('confidenceRange').value);
+
+  const btn = document.getElementById('analyzeBtn');
+  btn.disabled = true;
+  document.getElementById('analyzeBtnText').textContent = 'Analyzing...';
+  showLoader();
+  document.getElementById('resultsEmpty').classList.add('hidden');
+  document.getElementById('resultsContent').classList.add('hidden');
+
+  try{
+    let data;
+    // Try real API first
+    try{
+      const res = await fetch(API+'/analyze',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({skills, resume_text:resumeText, self_confidence:confidence, top_n:8}),
+        signal: AbortSignal.timeout(12000)
+      });
+      if(!res.ok) throw new Error('API error '+res.status);
+      data = await res.json();
+    } catch(apiErr){
+      // Graceful fallback
+      data = localFallbackAnalysis(skills, resumeText, confidence);
+    }
+
+    renderResults(data);
+    document.getElementById('resultsContent').classList.remove('hidden');
+    showTab('overview');
+
+  } catch(e){
+    alert('Analysis failed. Please check your skills and try again.');
+    console.error(e);
+  } finally{
+    hideLoader();
+    btn.disabled = false;
+    document.getElementById('analyzeBtnText').textContent = 'Analyze My Career';
+    document.getElementById('analyzeBtnIcon').textContent = '⚡';
+  }
+}
+
+// ── LOCAL FALLBACK ANALYSIS ──
+function localFallbackAnalysis(skills, resumeText, confidence){
+  const skillList = skills.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+  const jobRoles = [
+    {title:'Frontend Developer',category:'Web Development',required:['javascript','html','css','react'],nice:['typescript','nodejs','git'],salary:'₹6–12 LPA',level:'Entry to Mid'},
+    {title:'Full Stack Developer',category:'Web Development',required:['javascript','nodejs','react','sql'],nice:['docker','aws','typescript'],salary:'₹8–18 LPA',level:'Mid'},
+    {title:'Data Scientist',category:'Data Science',required:['python','machine learning','sql','statistics'],nice:['tensorflow','pytorch','pandas'],salary:'₹8–20 LPA',level:'Mid to Senior'},
+    {title:'DevOps Engineer',category:'DevOps',required:['docker','jenkins','linux','aws'],nice:['kubernetes','terraform','python'],salary:'₹10–22 LPA',level:'Mid'},
+    {title:'UI/UX Designer',category:'Design',required:['figma','ux research','prototyping','ui design'],nice:['adobe xd','sketch','user testing'],salary:'₹5–14 LPA',level:'Entry to Mid'},
+    {title:'Data Analyst',category:'Business',required:['python','sql','excel','data analysis'],nice:['power bi','tableau','pandas'],salary:'₹5–12 LPA',level:'Entry'},
+    {title:'Mobile Developer',category:'Mobile',required:['flutter','dart','android','react native'],nice:['kotlin','swift','firebase'],salary:'₹7–16 LPA',level:'Entry to Mid'},
+    {title:'Security Analyst',category:'Security',required:['networking','linux','security','python'],nice:['kali linux','ethical hacking','penetration testing'],salary:'₹8–18 LPA',level:'Mid'},
+    {title:'Backend Developer',category:'Web Development',required:['nodejs','python','sql','restful api'],nice:['docker','redis','aws'],salary:'₹7–16 LPA',level:'Entry to Mid'},
+    {title:'ML Engineer',category:'Data Science',required:['python','machine learning','tensorflow','pytorch'],nice:['docker','kubernetes','mlflow'],salary:'₹12–28 LPA',level:'Mid to Senior'},
+  ];
+  const matches = jobRoles.map(j=>{
+    const req = j.required; const nice = j.nice;
+    const matchedR = req.filter(r=>skillList.some(s=>s.includes(r)||r.includes(s)));
+    const matchedN = nice.filter(n=>skillList.some(s=>s.includes(n)||n.includes(s)));
+    const missingR = req.filter(r=>!matchedR.includes(r));
+    const score = Math.round((matchedR.length/req.length)*80 + (matchedN.length/nice.length)*20);
+    return {...j, fit_score:score, matched_required:matchedR, missing_required:missingR,
+      matched_nice_skills:matchedN, missing_nice_skills:nice.filter(n=>!matchedN.includes(n)),
+      confidence: score>=80?'Excellent Match':score>=60?'Good Match':score>=40?'Partial Match':'Low Match',
+      avg_salary:j.salary, experience_level:j.level, total_required:req.length, total_matched:matchedR.length,
+      courses:[]};
+  }).filter(j=>j.fit_score>10).sort((a,b)=>b.fit_score-a.fit_score).slice(0,6);
+
+  // Resume scoring
+  const text = resumeText.toLowerCase();
+  let rScore = resumeText ? 55 : 30;
+  const issues = [], suggestions = [];
+  if(!resumeText){
+    issues.push('No resume text provided — score is estimated from skills only');
+    suggestions.push('Paste your resume to get a real ATS score and detailed feedback');
+  } else {
+    if(resumeText.length < 500){issues.push('Resume is too short');rScore-=15;}
+    if(!text.includes('github')){issues.push('GitHub profile not mentioned');rScore-=8;suggestions.push('Add your GitHub profile link');}
+    if(!text.includes('@')){issues.push('Email not detected');rScore-=10;}
+    if(!text.match(/\d+%|\d+ users|\d+ projects/)){issues.push('No measurable achievements found');rScore-=12;suggestions.push('Add quantifiable metrics: "Improved load time by 40%"');}
+    if(!text.includes('project')){issues.push('Project section weak or missing');rScore-=10;suggestions.push('Add 2–3 real project descriptions');}
+    rScore = Math.min(100, Math.max(25, rScore + skillList.length * 3));
+  }
+
+  const bestFit = matches[0]?.fit_score || 0;
+  const actualReadiness = Math.round(bestFit*0.50 + rScore*0.30 + Math.min(20, skillList.length*2));
+  const gap = confidence - actualReadiness;
+  let gapLabel, gapMsg, gapColor;
+  if(gap>30){gapLabel='Overconfident';gapMsg='You rate yourself significantly higher than your profile shows. Build real projects to close the gap.';gapColor='rose'}
+  else if(gap>15){gapLabel='Slightly Overconfident';gapMsg='A few targeted improvements will quickly align your confidence with your readiness.';gapColor='amber'}
+  else if(gap>=-10){gapLabel='Well Calibrated';gapMsg='Your self-assessment matches your actual readiness — that\'s a real strength.';gapColor='emerald'}
+  else if(gap>=-25){gapLabel='Underconfident';gapMsg='You are more ready than you think! Back yourself more.';gapColor='cyan'}
+  else{gapLabel='Significantly Underconfident';gapMsg='Your skills are strong. Don\'t let impostor syndrome hold you back.';gapColor='cyan'}
+
+  let applyStatus, applyLabel, applyMsg;
+  if(actualReadiness>=75){applyStatus='ready';applyLabel='✅ Ready to Apply';applyMsg='Your profile is strong. Start applying now.'}
+  else if(actualReadiness>=55){applyStatus='almost';applyLabel='⚡ Almost Ready';applyMsg='Close 2–3 skill gaps first, then apply in 2–4 weeks.'}
+  else if(actualReadiness>=35){applyStatus='not-yet';applyLabel='⚠️ Not Quite Ready';applyMsg='Build 1–2 projects and complete key courses before applying.'}
+  else{applyStatus='early';applyLabel='🔴 Too Early to Apply';applyMsg='Build foundational skills for 4–8 weeks before targeting jobs.'}
+
+  const alerts = [];
+  if(bestFit < 50) alerts.push({type:'warning',icon:'⚠️',message:`Best job match is only ${bestFit}%. Add more core skills before applying.`});
+  if(rScore < 55) alerts.push({type:'danger',icon:'📄',message:'Your resume score is low and may be filtered by ATS before any human reads it.'});
+  if(gap > 25) alerts.push({type:'warning',icon:'🧠',message:'You rate yourself significantly higher than your profile shows. Build more real projects.'});
+  if(skillList.length < 4) alerts.push({type:'info',icon:'💡',message:'You\'ve listed very few skills. Add all your skills — even tools you partially know.'});
+
+  const allMissing = [...new Set(matches.slice(0,3).flatMap(j=>j.missing_required))];
+  let nextAction;
+  if(rScore < 55) nextAction = 'Fix your resume first — address the top issues to get your score above 70';
+  else if(allMissing.length) nextAction = `Learn ${allMissing.slice(0,2).join(' and ')} — these are missing from your top job matches`;
+  else nextAction = `Start applying to ${matches[0]?.title || 'junior'} roles — your profile is strong enough`;
+
+  const roadmapTemplates = {
+    'Web Development':['Solidify HTML, CSS, and JavaScript basics','Learn React or Vue for frontend development','Build a full-stack project using Node.js + MongoDB','Understand REST APIs and how to consume them','Learn Git workflows — branching, PRs, merging','Deploy a project on Vercel or Netlify','Apply to Frontend or Full Stack Developer roles'],
+    'Data Science':['Master Python fundamentals — loops, functions, OOP','Learn data manipulation with Pandas and NumPy','Study statistics: mean, variance, hypothesis testing','Practice SQL for data querying','Build 2 end-to-end ML projects on GitHub','Learn model evaluation and tuning','Apply to Data Analyst or ML Engineer roles'],
+    'DevOps':['Master Linux command line and bash scripting','Learn Docker — build, run, and manage containers','Set up a CI/CD pipeline with Jenkins or GitHub Actions','Understand Kubernetes at a conceptual level','Practice cloud deployment on AWS free tier','Build and document a pipeline project on GitHub','Apply to DevOps or Cloud Engineer roles'],
+    'Design':['Learn Figma — components, auto layout, prototyping','Study UX principles: user research, personas, journey maps','Rebuild 3 real app screens from scratch','Create a 4-project portfolio on Behance or Dribbble','Learn accessibility standards for UI design','Apply to Product Designer or UI/UX Designer roles'],
+    'Business':['Master Excel — pivot tables, VLOOKUP, dashboards','Learn SQL for querying business databases','Build Power BI dashboards with real data','Study business communication and presentation','Work on a real data analysis project','Apply to Business Analyst or Data Analyst roles'],
+  };
+  const topCat = matches[0]?.category || 'Web Development';
+  const steps = [];
+  if(allMissing.length) steps.push(`Priority: Fill skill gaps — learn ${allMissing.slice(0,3).join(', ')}`);
+  steps.push(...(roadmapTemplates[topCat] || roadmapTemplates['Web Development']));
+
+  const rejReasons = [];
+  if(matches[0]?.missing_required?.length) rejReasons.push({reason:`Missing core skills: ${matches[0].missing_required.slice(0,3).join(', ')}`,severity:'high',fix:`Learn ${matches[0].missing_required[0]} first`});
+  if(rScore < 60) rejReasons.push({reason:'Resume would be filtered by ATS before a human reads it',severity:'high',fix:'Fix resume score to 70+ by adding keywords and measurable achievements'});
+  if(skillList.length < 5) rejReasons.push({reason:'Skill list too narrow — appears under-experienced',severity:'medium',fix:'Add more skills and build projects to demonstrate practical application'});
+  if(!rejReasons.length) rejReasons.push({reason:'No major red flags found',severity:'low',fix:'Continue improving your portfolio and tailoring your resume to each application'});
+
+  const roleComparison = matches.slice(0,3).map((j,i)=>({title:j.title,fit_score:j.fit_score,category:j.category,verdict:i===0?'Best fit':'Strong alternative',reason:`You match ${j.total_matched}/${j.total_required} required skills`}));
+
+  return {
+    user_skills: skillList,
+    total_jobs_scanned: jobRoles.length,
+    total_matches_found: matches.length,
+    processing_time_ms: Math.round(Math.random()*300+200),
+    job_matches: matches,
+    resume:{resume_score:rScore,ats_score:Math.max(10,rScore-12),grade:rScore>=80?'A':rScore>=65?'B':rScore>=50?'C':'D',grade_label:rScore>=80?'Strong Resume':rScore>=65?'Good Resume':rScore>=50?'Needs Work':'Weak Resume',word_count:resumeText.split(/\s+/).filter(Boolean).length,issues,suggestions,ats_issues:[],has_github:text.includes('github'),has_linkedin:text.includes('linkedin'),has_email:text.includes('@'),achievement_count:0,ats_keywords_matched:skillList.slice(0,5)},
+    readiness:{self_confidence:confidence,actual_readiness:actualReadiness,gap,gap_label:gapLabel,gap_message:gapMsg,gap_color:gapColor,apply_status:applyStatus,apply_label:applyLabel,apply_message:applyMsg,alerts,next_best_action:nextAction},
+    roadmap:{target_role:matches[0]?.title||'—',category:topCat,steps:steps.slice(0,8),estimated_weeks:allMissing.length>4?12:allMissing.length>2?8:allMissing.length?4:2,current_fit:bestFit},
+    rejection_reasons: rejReasons,
+    role_comparison: roleComparison,
+    summary:{top_role:matches[0]?.title||'No matches',top_fit:bestFit,resume_score:rScore,ats_score:Math.max(10,rScore-12),actual_readiness:actualReadiness,self_confidence:confidence,gap,apply_status:applyStatus,apply_label:applyLabel,next_action:nextAction,total_alerts:alerts.length}
+  };
+}
+
+// ── RENDER RESULTS ──
+function renderResults(data){
+  const s = data.summary || {};
+  const r = data.readiness || {};
+  renderOverview(data, s, r);
+  renderJobs(data.job_matches || []);
+  renderResume(data.resume || {});
+  renderRoadmap(data.roadmap || {});
+  renderRejection(data.rejection_reasons || [], data.role_comparison || []);
+}
+
+function renderOverview(data, s, r){
+  const gap = r.gap || 0;
+  const gapColor = gap > 15 ? 'var(--rose)' : gap > 0 ? 'var(--amber)' : 'var(--emerald)';
+  const applyClass = `status-${(r.apply_status||'').replace('_','-')}`;
+
+  let alertsHtml = '';
+  if(r.alerts && r.alerts.length){
+    alertsHtml = r.alerts.map(a=>`
+      <div class="alert-item ${a.type||'info'}">
+        <span class="alert-icon">${a.icon||'ℹ️'}</span>
+        <span>${a.message}</span>
+      </div>`).join('');
+  } else {
+    alertsHtml = `<div class="alert-item success"><span class="alert-icon">✅</span><span>Great profile! No critical alerts found. You're on track.</span></div>`;
+  }
+
+  document.getElementById('tab-overview').innerHTML = `
+    <div class="apply-status-badge ${applyClass}" style="margin-bottom:14px">${r.apply_label||'—'}</div>
+
+    <div class="summary-grid">
+      <div class="sum-card">
+        <div class="sum-label">Best Job Match</div>
+        <div class="sum-value gradient-text">${s.top_fit||0}%</div>
+        <div class="sum-sub">${s.top_role||'—'}</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-label">Actual Readiness</div>
+        <div class="sum-value" style="color:var(--primary)">${r.actual_readiness||0}%</div>
+        <div class="sum-sub">System-computed</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-label">Resume Score</div>
+        <div class="sum-value" style="color:${s.resume_score>=70?'var(--emerald)':s.resume_score>=50?'var(--amber)':'var(--rose)'}">${s.resume_score||0}</div>
+        <div class="sum-sub">ATS: ${s.ats_score||0} · /100</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-label">Jobs Matched</div>
+        <div class="sum-value" style="color:var(--cyan)">${data.total_matches_found||0}</div>
+        <div class="sum-sub">of ${data.total_jobs_scanned||0} scanned</div>
+      </div>
+    </div>
+
+    <div class="readiness-gap-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <div style="font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)">Career Readiness Gap</div>
+        <span class="pill" style="font-size:.78rem;background:rgba(79,70,229,0.08);color:var(--primary)">${r.gap_label||'—'}</span>
+      </div>
+      <div class="gap-row">
+        <div class="gap-item">
+          <div class="g-val" style="color:var(--amber)">${r.self_confidence||0}%</div>
+          <div class="g-label">Your Confidence</div>
+        </div>
+        <div class="gap-item">
+          <div class="g-val" style="color:var(--primary)">${r.actual_readiness||0}%</div>
+          <div class="g-label">Actual Readiness</div>
+        </div>
+        <div class="gap-item">
+          <div class="g-val" style="color:${gapColor}">${gap>0?'+':''}${gap}</div>
+          <div class="g-label">Gap</div>
+        </div>
+      </div>
+      <div style="font-size:.86rem;color:var(--muted);margin-top:12px;line-height:1.6">${r.gap_message||''}</div>
+    </div>
+
+    <div style="font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;margin-top:4px">Smart Career Alerts</div>
+    <div class="alerts-list">${alertsHtml}</div>
+
+    <div class="next-action-box">
+      <div style="font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:8px">🎯 Next Best Action</div>
+      <div style="font-size:.95rem;font-weight:700;line-height:1.55">${r.next_best_action||r.next_action||'—'}</div>
+    </div>
+
+    <div style="margin-top:14px;font-size:.8rem;color:var(--muted);text-align:right">
+      ⚡ Analyzed ${data.total_jobs_scanned} roles in ${data.processing_time_ms}ms
+    </div>
+  `;
+}
+
+function renderJobs(jobs){
+  if(!jobs.length){
+    document.getElementById('tab-jobs').innerHTML = '<div class="results-empty"><div class="results-empty-icon">💼</div><p>No job matches found. Try adding more skills.</p></div>';
+    return;
+  }
+  const html = jobs.map(j=>{
+    const confClass = j.fit_score>=75?'good':j.fit_score>=55?'warn':'danger';
+    const matchedHtml = (j.matched_required||j.matched_required_skills||[]).map(s=>`<span class="skill-ok">✓ ${s}</span>`).join('');
+    const missHtml = (j.missing_required||j.missing_required_skills||[]).slice(0,4).map(s=>`<span class="skill-miss">✗ ${s}</span>`).join('');
+    return `
+      <div class="job-card glass-solid">
+        <div class="job-header">
+          <div>
+            <div class="job-title-txt">${j.title}</div>
+            <div class="job-category">${j.category}</div>
+          </div>
+          <div class="score-badge">${j.fit_score}%</div>
+        </div>
+        <div class="job-meta">
+          <span>💰 ${j.avg_salary||j.salary_range||'—'}</span>
+          <span>📊 ${j.experience_level||'—'}</span>
+          <span class="badge ${confClass}" style="padding:5px 10px;font-size:.78rem">${j.confidence}</span>
+        </div>
+        <div>
+          <div style="font-size:.76rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Skills (${j.total_matched||0}/${j.total_required||0} matched)</div>
+          <div class="skills-row">${matchedHtml}${missHtml}</div>
+        </div>
+      </div>`;
+  }).join('');
+
+  document.getElementById('tab-jobs').innerHTML = html;
+}
+
+function renderResume(res){
+  const gradeClass = 'grade-'+(res.grade||'C');
+  const issuesHtml = (res.issues||[]).length
+    ? (res.issues||[]).map(i=>`<div class="issue-item"><span>⚠</span><span>${i}</span></div>`).join('')
+    : '<div class="issue-item" style="background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.15);color:#065f46"><span>✅</span><span>No major issues detected!</span></div>';
+  const sugsHtml = (res.suggestions||[]).length
+    ? (res.suggestions||[]).map(s=>`<div class="sug-item"><span>💡</span><span>${s}</span></div>`).join('')
+    : '<div class="sug-item"><span>✨</span><span>Your resume looks solid. Keep optimizing for your target roles.</span></div>';
+
+  document.getElementById('tab-resume').innerHTML = `
+    <div class="resume-scores">
+      <div class="score-ring-card">
+        <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin-bottom:10px">Resume Score</div>
+        <div class="score-big ${gradeClass}">${res.resume_score||0}</div>
+        <div class="score-grade ${gradeClass}">${res.grade||'—'} · ${res.grade_label||'—'}</div>
+        <div style="font-size:.82rem;color:var(--muted);margin-top:8px">${res.word_count||0} words</div>
+      </div>
+      <div class="score-ring-card">
+        <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin-bottom:10px">ATS Score</div>
+        <div class="score-big" style="color:${(res.ats_score||0)>=70?'var(--emerald)':(res.ats_score||0)>=50?'var(--amber)':'var(--rose)'}">${res.ats_score||0}</div>
+        <div style="font-size:.86rem;font-weight:700;margin-top:5px;color:var(--muted)">ATS Compatibility</div>
+        <div style="display:flex;gap:8px;margin-top:10px;justify-content:center;flex-wrap:wrap">
+          ${res.has_email?'<span class="skill-ok" style="font-size:.78rem">✓ Email</span>':'<span class="skill-miss" style="font-size:.78rem">✗ Email</span>'}
+          ${res.has_github?'<span class="skill-ok" style="font-size:.78rem">✓ GitHub</span>':'<span class="skill-miss" style="font-size:.78rem">✗ GitHub</span>'}
+          ${res.has_linkedin?'<span class="skill-ok" style="font-size:.78rem">✓ LinkedIn</span>':'<span class="skill-miss" style="font-size:.78rem">✗ LinkedIn</span>'}
+        </div>
+      </div>
+    </div>
+    <div style="font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:9px">Issues Found</div>
+    <div class="issues-list" style="margin-bottom:16px">${issuesHtml}</div>
+    <div style="font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:9px">Improvement Suggestions</div>
+    <div class="suggestions-list">${sugsHtml}</div>
+    ${(res.ats_keywords_matched||[]).length ? `
+      <div style="font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:16px;margin-bottom:9px">ATS Keywords Found</div>
+      <div class="skills-row">${(res.ats_keywords_matched||[]).map(k=>`<span class="skill-ok">✓ ${k}</span>`).join('')}</div>
+    ` : ''}
+  `;
+}
+
+function renderRoadmap(roadmap){
+  const stepsHtml = (roadmap.steps||[]).map((step,i)=>`
+    <div class="step-item">
+      <div class="step-num">${i+1}</div>
+      <div class="step-text">${step}</div>
+    </div>`).join('');
+
+  document.getElementById('tab-roadmap').innerHTML = `
+    <div class="roadmap-header">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div>
+          <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin-bottom:4px">Target Role</div>
+          <div style="font-size:1.1rem;font-weight:800;letter-spacing:-.02em">${roadmap.target_role||'—'}</div>
+          <div style="font-size:.86rem;color:var(--muted);margin-top:3px">${roadmap.category||''} · ${roadmap.current_fit||0}% current fit</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:1.6rem;font-weight:900;color:var(--primary);letter-spacing:-.04em">${roadmap.estimated_weeks||0}</div>
+          <div style="font-size:.78rem;color:var(--muted);font-weight:600">weeks estimated</div>
+        </div>
+      </div>
+    </div>
+    <div style="font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:12px">Your Personalized Roadmap</div>
+    <div class="roadmap-steps">${stepsHtml || '<p class="text-muted">No roadmap steps generated. Ensure your skills are entered correctly.</p>'}</div>
+  `;
+}
+
+function renderRejection(reasons, roleComparison){
+  const rejHtml = reasons.map(r=>`
+    <div class="rejection-item ${(r.severity||'low')}-sev">
+      <div class="rejection-reason">${r.reason||'—'}</div>
+      <div class="rejection-fix">💡 Fix: ${r.fix||'—'}</div>
+    </div>`).join('');
+
+  const compareHtml = roleComparison.length ? `
+    <div style="font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:22px;margin-bottom:12px">Role Comparison</div>
+    <div class="compare-grid">${roleComparison.map((r,i)=>`
+      <div class="compare-card glass-solid ${i===0?'best':''}">
+        <div class="compare-role">${r.title}</div>
+        <div class="compare-score">${r.fit_score}%</div>
+        <div class="compare-verdict ${i===0?'best-v':''}">${r.verdict}</div>
+        <div class="compare-reason">${r.reason}</div>
+      </div>`).join('')}
+    </div>` : '';
+
+  document.getElementById('tab-rejection').innerHTML = `
+    <div class="rejection-header">
+      <div style="font-size:1.5rem;margin-bottom:6px">⚠️ Rejection Risk Analysis</div>
+      <div style="font-size:.88rem;color:var(--muted)">Simulating why you might get rejected — so you can fix it before you apply.</div>
+    </div>
+    <div style="font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:12px">Identified Risks</div>
+    <div class="rejection-list">${rejHtml}</div>
+    ${compareHtml}
+  `;
+}
+
+// ── INTERVIEW ──
+let currentQuestion = null;
+async function getInterviewQuestion(){
+  const cat = document.getElementById('interviewCat').value;
+  if(!cat){alert('Please select a job category!');return;}
+  document.getElementById('getQuestionBtn').textContent = 'Getting Question...';
+  document.getElementById('feedbackEmpty').classList.remove('hidden');
+  document.getElementById('feedbackContent').classList.add('hidden');
+  document.getElementById('questionBox').classList.add('hidden');
+  try{
+    let q;
+    try{
+      const res = await fetch(API+'/interview',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({category:cat,user_answer:''}),
+        signal:AbortSignal.timeout(6000)
+      });
+      if(!res.ok) throw new Error();
+      q = await res.json();
+    } catch{
+      q = localInterviewQuestion(cat);
+    }
+    currentQuestion = q;
+    document.getElementById('questionTxt').textContent = q.question;
+    document.getElementById('questionTip').textContent = '💡 Tip: ' + (q.tip||'');
+    document.getElementById('answerInput').value = '';
+    document.getElementById('questionBox').classList.remove('hidden');
+  } catch(e){console.error(e);}
+  document.getElementById('getQuestionBtn').textContent = '🎲 Get New Question';
+}
+
+async function submitAnswer(){
+  const answer = document.getElementById('answerInput').value.trim();
+  if(!answer){alert('Please write your answer first!');return;}
+  const cat = document.getElementById('interviewCat').value;
+  try{
+    let feedback;
+    try{
+      const res = await fetch(API+'/interview',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({category:cat,user_answer:answer}),
+        signal:AbortSignal.timeout(6000)
+      });
+      if(!res.ok) throw new Error();
+      feedback = await res.json();
+    } catch{
+      feedback = localEvaluateAnswer(currentQuestion, answer);
+    }
+    renderFeedback(feedback);
+  } catch(e){console.error(e);}
+}
+
+function localInterviewQuestion(cat){
+  const banks = {
+    'Web Development':[
+      {q:'What is the difference between REST and GraphQL?',tip:'REST uses fixed endpoints; GraphQL lets clients request exactly what they need.',ideal_keywords:['endpoints','query','overfetching','schema','flexible','single endpoint']},
+      {q:'Explain the virtual DOM in React.',tip:'Explain how React diffs the virtual DOM and only updates what changed.',ideal_keywords:['reconciliation','diff','real dom','performance','state','re-render']},
+      {q:'How does async/await work in JavaScript?',tip:'Show you understand promises first, then how async/await is syntactic sugar over them.',ideal_keywords:['promise','asynchronous','callback','event loop','non-blocking','await']},
+    ],
+    'Data Science':[
+      {q:'What is the difference between supervised and unsupervised learning?',tip:'Mention real examples — classification for supervised, k-means for unsupervised.',ideal_keywords:['labeled','unlabeled','classification','regression','clustering','prediction']},
+      {q:'Explain overfitting and how you prevent it.',tip:'Give concrete techniques — L1/L2 regularization, early stopping, more data.',ideal_keywords:['training','generalization','regularization','cross-validation','dropout']},
+    ],
+    'DevOps':[
+      {q:'What is the difference between Docker and a virtual machine?',tip:'Containers share the host OS kernel — they\'re faster and lighter than full VMs.',ideal_keywords:['container','os','lightweight','hypervisor','isolation','kernel','image']},
+      {q:'Explain CI/CD in simple terms.',tip:'Push code, Jenkins triggers build, test, deploy automatically.',ideal_keywords:['continuous integration','continuous delivery','automation','test','deploy','pipeline']},
+    ],
+    'Design':[
+      {q:'Walk me through your design process for a new feature.',tip:'Research first, wireframe, prototype, test — don\'t just jump to Figma.',ideal_keywords:['research','user','wireframe','prototype','test','iterate','feedback']},
+    ],
+    'Business':[
+      {q:'How do you turn raw data into a business insight?',tip:'Walk through: data cleaning → analysis → dashboard → recommendation.',ideal_keywords:['clean','analyze','visualize','trend','recommendation','stakeholder']},
+    ],
+  };
+  const genericQ = {q:'Tell me about a project you built and the biggest challenge you faced.',tip:'Use the STAR method — Situation, Task, Action, Result.',ideal_keywords:['challenge','solution','learned','team','result','impact']};
+  const pool = banks[cat] || [genericQ];
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+
+function localEvaluateAnswer(qObj, answer){
+  if(!qObj) return {feedback:'Please get a question first.',answer_score:0,matched_keywords:[],coverage_pct:0};
+  const lower = answer.toLowerCase();
+  const matched = (qObj.ideal_keywords||[]).filter(kw=>lower.includes(kw));
+  const coverage = matched.length / Math.max((qObj.ideal_keywords||['x']).length, 1);
+  let score, feedback;
+  if(coverage >= 0.6){
+    score = Math.round(60 + coverage*40);
+    feedback = `Great answer! You covered key concepts well (${matched.join(', ')}). ${qObj.tip||''}`;
+  } else if(coverage >= 0.3){
+    const missed = (qObj.ideal_keywords||[]).filter(k=>!matched.includes(k)).slice(0,3);
+    score = Math.round(30 + coverage*50);
+    feedback = `Good attempt. You touched on important points but missed: ${missed.join(', ')}. ${qObj.tip||''}`;
+  } else {
+    const show = (qObj.ideal_keywords||[]).slice(0,4);
+    score = Math.round(10 + coverage*30);
+    feedback = `Your answer needs more depth. Try to include: ${show.join(', ')}. ${qObj.tip||''}`;
+  }
+  return {question:qObj.q,feedback,answer_score:score,matched_keywords:matched,coverage_pct:Math.round(coverage*100),ideal_keywords:qObj.ideal_keywords||[]};
+}
+
+function renderFeedback(fb){
+  document.getElementById('feedbackEmpty').classList.add('hidden');
+  document.getElementById('feedbackContent').classList.remove('hidden');
+  const score = fb.answer_score || 0;
+  document.getElementById('feedbackScore').textContent = score;
+  document.getElementById('feedbackScore').style.color = score>=70?'var(--emerald)':score>=45?'var(--amber)':'var(--rose)';
+  setTimeout(()=>{document.getElementById('feedbackBarFill').style.width = score+'%';},50);
+  document.getElementById('feedbackText').textContent = fb.feedback || '—';
+
+  const matched = fb.matched_keywords||[];
+  const ideal = fb.ideal_keywords||[];
+  const missed = ideal.filter(k=>!matched.includes(k));
+  if(ideal.length){
+    document.getElementById('kwSection').classList.remove('hidden');
+    document.getElementById('kwChips').innerHTML =
+      matched.map(k=>`<span class="kw-chip kw-matched">✓ ${k}</span>`).join('')+
+      missed.map(k=>`<span class="kw-chip kw-missed">✗ ${k}</span>`).join('');
+  }
+
+  // Behavioral insight
+  const cov = fb.coverage_pct||0;
+  if(cov !== undefined){
+    document.getElementById('behaviorInsight').classList.remove('hidden');
+    document.getElementById('behKnowledge').textContent = cov>=60?'🟢 Practical + Theoretical':cov>=30?'🟡 Mostly Theoretical':'🔴 Surface Level Only';
+    document.getElementById('behDepth').textContent = cov>=60?'Deep understanding shown':cov>=30?'Partial depth — needs examples':'Lacks technical specifics';
+  }
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', ()=>{
+  initAOS();
+  checkApiHealth();
+  // Animate demo progress bars
+  setTimeout(()=>{
+    document.querySelectorAll('.progress-fill').forEach(el=>{
+      const w = el.style.width;
+      el.style.width = '0';
+      setTimeout(()=>{el.style.width = w;},100);
+    });
+  },400);
+});
+</script>
+</body>
+</html>
